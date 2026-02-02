@@ -1,0 +1,19 @@
+nav{
+    position:fixed;
+    top:0;
+    margin:0;
+    width:100%;
+}
+nav ul{
+    list-style-type: none;
+    display: flex;
+    align-items:center;
+    flex-direction: row;
+    gap:50px;
+    font-size:medium;
+    padding:10px 0;
+    margin:0;
+}
+nav li{
+    text-decoration-line: none;
+}
