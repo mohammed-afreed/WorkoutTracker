@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
@@ -37,13 +38,13 @@ public class ExerciseController {
         return new ResponseEntity<>(service.addExercises(exercise),HttpStatus.CREATED);
     }
 
-    // @GetMapping("/exercise/{id}")
-    // public ResponseEntity<?> getExerciseById(@PathVariable int id)
-    // {
-    //     Exercise exercise=service.getExerciseById(id);
-    //     if(exercise!=null)
-    //     return new ResponseEntity<>(exercise,HttpStatus.OK);
-    //     else
-    //     return ResponseEntity.status(404).body("User not found");
-    // }
+    @GetMapping("/exercise/{id}")
+    public ResponseEntity<?> getExerciseById(@PathVariable int id)
+    {
+        Exercise exercise=service.getExerciseById(id);
+        if(exercise!=null)
+        return new ResponseEntity<>(exercise,HttpStatus.OK);
+        else
+        return ResponseEntity.status(404).body("User not found");
+    }
 }

@@ -20,5 +20,9 @@ public class ExerciseService {
     public Exercise addExercises(Exercise exercise) {
         return repo.save(exercise);
     }
+
+     public Exercise getExerciseById(int id) {
+        return repo.findById((long) id).orElse(null);
+    }
     
 }

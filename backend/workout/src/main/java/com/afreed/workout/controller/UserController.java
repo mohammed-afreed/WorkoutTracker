@@ -38,12 +38,15 @@ public class UserController {
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody Map<String, String> req) {
-    String userName = req.get("userName");
+    String email = req.get("email");
     String password = req.get("password");
 
-    String token = service.loginAndGetToken(userName, password);
+    String token = service.loginAndGetToken(email, password);
     if(token != null) {
-        return ResponseEntity.ok(Map.of("token", token));
+        return ResponseEntity.ok(Map.of(
+                "message", "Login successful",
+                "token", token
+            ));
     } else {
         return ResponseEntity.status(401).body("Invalid Credentials");
     }

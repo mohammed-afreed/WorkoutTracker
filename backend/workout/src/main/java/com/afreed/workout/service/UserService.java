@@ -20,12 +20,19 @@ public class UserService {
         return repo.save(user);
     }
 
-    public String loginAndGetToken(String userName, String password) {
-        return repo.findByUserName(userName)
-        .filter(u -> u.getPassword().equals(password))
-        .map(u -> jwtUtil.generateToken(u.getUserName()))
-        .orElse(null);
-    }   
+    // public String loginAndGetToken(String email, String password) {
+    //     return repo.findByUserName(email)
+    //     .filter(u -> u.getPassword().equals(password))
+    //     .map(u -> jwtUtil.generateToken(u.getUserName()))
+    //     .orElse(null);
+    // }   
+    public String loginAndGetToken(String email, String password) {
+    return repo.findByEmail(email)
+            .filter(u -> u.getPassword().equals(password))
+            .map(u -> jwtUtil.generateToken(u.getEmail()))
+            .orElse(null);
+}
+
 
 
 }

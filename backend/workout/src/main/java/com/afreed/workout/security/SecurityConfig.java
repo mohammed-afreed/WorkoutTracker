@@ -18,17 +18,26 @@ public class SecurityConfig {
     private JwtFilter jwtFilter; // ✅ Inject JwtFilter
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    // public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    //     http
+    //         .csrf(csrf -> csrf.disable())
+    //         .cors(cors -> {}) // enable CORS
+    //         .authorizeHttpRequests(auth -> auth
+    //             .requestMatchers("/login", "/signup").permitAll()
+    //             .requestMatchers("/exercise/**").permitAll() // allow exercise routes
+    //             .anyRequest().authenticated()
+    //         )
+    //         // ✅ Add JwtFilter before UsernamePasswordAuthenticationFilter
+    //         .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
+
+    //     return http.build();
+    // }
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
             .csrf(csrf -> csrf.disable())
-            .cors(cors -> {}) // enable CORS
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/login", "/signup").permitAll()
-                .requestMatchers("/exercise/**").permitAll() // allow exercise routes
-                .anyRequest().authenticated()
-            )
-            // ✅ Add JwtFilter before UsernamePasswordAuthenticationFilter
-            .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
+                .anyRequest().permitAll()
+            );
 
         return http.build();
     }
