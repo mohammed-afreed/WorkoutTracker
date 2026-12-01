@@ -1,0 +1,13 @@
+name:first job
+
+on:
+  push
+
+
+jobs:
+   echoJob:
+    runs-on: ubuntu-latest
+      steps:
+         -name:display name
+          run:echo "afreed"
+     
